@@ -9,3 +9,5 @@ void setupServerLocator() {
   getIt.registerSingleton<ApiServer>(ApiServer(Dio()));
   getIt.registerSingleton<HomeRepoImpl>(HomeRepoImpl(getIt.get<ApiServer>()));
 }
+
+

@@ -13,7 +13,7 @@ class CustomAppBar extends StatelessWidget {
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Image.asset('assets/images/Logo.png', height: 19),
+          Image.asset('assets/images/Logo.png', height: 20),
           IconButton(
             onPressed: () {
               GoRouter.of(context).push(AppRouter.kSearchView);

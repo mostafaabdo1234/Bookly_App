@@ -1,5 +1,5 @@
 import 'package:bookly_app/core/utils/styles.dart';
-import 'package:bookly_app/features/home/presentaion/views/widgets/best_seller_listview.dart';
+import 'package:bookly_app/features/home/presentaion/views/widgets/newest_books_listview.dart';
 import 'package:bookly_app/features/home/presentaion/views/widgets/custom_app_bar.dart';
 import 'package:bookly_app/features/home/presentaion/views/widgets/feature_item_listview.dart';
 import 'package:flutter/material.dart';
@@ -19,15 +19,16 @@ class HomeViewBody extends StatelessWidget {
               CustomAppBar(),
               SizedBox(height: 18),
               FeatureItemListview(),
+              SizedBox(height: 25),
               Padding(
                 padding: const EdgeInsets.only(left: 24),
-                child: Text('Best Seller', style: Styles.textStyle18),
+                child: Text('Newest Books', style: Styles.textStyle18),
               ),
-              SizedBox(height: 20),
+              SizedBox(height: 25),
             ],
           ),
         ),
-        SliverFillRemaining(child: BestSellerListview()),
+        SliverFillRemaining(child: NewestBooksListview()),
       ],
     );
   }

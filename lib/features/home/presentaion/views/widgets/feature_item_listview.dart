@@ -1,9 +1,11 @@
+import 'package:bookly_app/core/utils/app_router.dart';
 import 'package:bookly_app/core/widgets/custom_error_message.dart';
 import 'package:bookly_app/core/widgets/custom_loading_indicator.dart';
 import 'package:bookly_app/features/home/presentaion/manager/featured_books_cubit/featured_books_cubit.dart';
 import 'package:bookly_app/features/home/presentaion/views/widgets/custom_book_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:go_router/go_router.dart';
 
 class FeatureItemListview extends StatelessWidget {
   const FeatureItemListview({super.key});
@@ -22,10 +24,25 @@ class FeatureItemListview extends StatelessWidget {
                 itemCount: state.books.length,
                 scrollDirection: Axis.horizontal,
                 itemBuilder: (context, index) {
-                  return CustomBookImage(
-                    imageUrl:
-                        state.books[index].volumeInfo.imageLinks?.thumbnail ??
-                        'https://cbx-prod.b-cdn.net/COLOURBOX17217570.jpg',
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 20),
+                    child: GestureDetector(
+                      onTap: () {
+                        GoRouter.of(context).push(
+                          AppRouter.kBookDetails,
+                          extra: state.books[index],
+                        );
+                      },
+                      child: CustomBookImage(
+                        imageUrl:
+                            state
+                                .books[index]
+                                .volumeInfo
+                                .imageLinks
+                                ?.thumbnail ??
+                            '',
+                      ),
+                    ),
                   );
                 },
               ),
